@@ -1,4 +1,7 @@
-const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
+// Tolerate small mistakes in VITE_API_URL: stray spaces, a trailing slash,
+// or a missing /api at the end.
+const rawUrl = (import.meta.env.VITE_API_URL || '/api').trim().replace(/\/+$/, '');
+const BASE_URL = rawUrl.endsWith('/api') ? rawUrl : `${rawUrl}/api`;
 
 const TOKEN_KEY = 'dayplan.token';
 const USER_KEY = 'dayplan.user';
